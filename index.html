@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raspadinha do Amor ❤️</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+text-align:center;
+padding:20px;
+margin:0;
+}
+h1{color:#b30059}
+.cards{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+.card{
+background:white;
+padding:15px;
+border-radius:15px;
+box-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+.scratch-container{
+position:relative;
+width:260px;
+height:140px;
+}
+.prize{
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+font-weight:bold;
+background:#fff0f5;
+border-radius:12px;
+}
+canvas{
+position:absolute;
+inset:0;
+border-radius:12px;
+cursor:pointer;
+}
+.footer{
+margin-top:25px;
+font-size:22px;
+font-weight:bold;
+color:#b30059;
+}
+</style>
+</head>
+<body>
+
+<h1>❤️ Raspadinha do Amor ❤️</h1>
+<p>Escolha uma raspadinha e descubra seu presente!</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>Raspadinha 1</h3>
+<div class="scratch-container">
+<div class="prize">💸 R$ 100</div>
+<canvas width="260" height="140"></canvas>
+</div>
+</div>
+
+<div class="card">
+<h3>Raspadinha 2</h3>
+<div class="scratch-container">
+<div class="prize">💸 R$ 90</div>
+<canvas width="260" height="140"></canvas>
+</div>
+</div>
+
+<div class="card">
+<h3>Raspadinha 3</h3>
+<div class="scratch-container">
+<div class="prize">💸 R$ 80</div>
+<canvas width="260" height="140"></canvas>
+</div>
+</div>
+
+</div>
+
+<div class="footer">
+❤️ O maior prêmio é ter você na minha vida! ❤️
+</div>
+
+<script>
+document.querySelectorAll("canvas").forEach(canvas=>{
+const ctx=canvas.getContext("2d");
+
+ctx.fillStyle="#B0B0B0";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#444";
+ctx.font="bold 24px Arial";
+ctx.fillText("RASPE AQUI",45,75);
+
+let drawing=false;
+
+function erase(x,y){
+ctx.globalCompositeOperation="destination-out";
+ctx.beginPath();
+ctx.arc(x,y,22,0,Math.PI*2);
+ctx.fill();
+}
+
+canvas.addEventListener("mousedown",()=>drawing=true);
+window.addEventListener("mouseup",()=>drawing=false);
+canvas.addEventListener("mousemove",e=>{
+if(!drawing) return;
+const r=canvas.getBoundingClientRect();
+erase(e.clientX-r.left,e.clientY-r.top);
+});
+
+canvas.addEventListener("touchstart",()=>drawing=true);
+canvas.addEventListener("touchend",()=>drawing=false);
+canvas.addEventListener("touchmove",e=>{
+e.preventDefault();
+if(!drawing) return;
+const r=canvas.getBoundingClientRect();
+const t=e.touches[0];
+erase(t.clientX-r.left,t.clientY-r.top);
+},{passive:false});
+});
+</script>
+
+</body>
+</html>
